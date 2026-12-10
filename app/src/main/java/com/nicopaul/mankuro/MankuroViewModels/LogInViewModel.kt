@@ -1,4 +1,4 @@
-package com.nicopaul.mankuro.viewmodel
+package com.nicopaul.mankuro.Mankuro.ViewModel
 
 import android.util.Patterns
 import androidx.lifecycle.LiveData

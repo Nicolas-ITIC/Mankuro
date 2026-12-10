@@ -55,6 +55,10 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".Mankuro.EditWorkActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".Mankuro.MainPageActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize" />

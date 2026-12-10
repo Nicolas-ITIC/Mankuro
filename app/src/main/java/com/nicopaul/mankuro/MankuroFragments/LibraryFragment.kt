@@ -4,10 +4,16 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import android.widget.EditText
 import android.widget.ImageView
+import android.widget.Spinner
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
@@ -102,9 +108,40 @@ class LibraryFragment : Fragment() {
             openEditWorkScreen(null)
         }
 
+        val etSearchQuery = view.findViewById<EditText>(R.id.etSearchQuery)
+        val spinnerTypeFilter = view.findViewById<Spinner>(R.id.spinnerTypeFilter)
+
+        // Configurar Spinner
+        val types = arrayOf("Todos", "Manga", "Manhwa")
+        val spinnerAdapter =
+            ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, types)
+        spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        spinnerTypeFilter.adapter = spinnerAdapter
+
+        // Listeners para filtros
+        etSearchQuery.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                viewModel.setFilters(s.toString(), spinnerTypeFilter.selectedItem.toString())
+            }
+            override fun afterTextChanged(s: Editable?) {}
+        })
+
+        spinnerTypeFilter.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                viewModel.setFilters(etSearchQuery.text.toString(), types[position])
+                // Accesibilidad: Anunciar cuando el filtro cambie
+                view?.announceForAccessibility("Filtro aplicado: ${types[position]}")
+            }
+            override fun onNothingSelected(parent: AdapterView<*>?) {}
+        }
+
         val btnFilters = view.findViewById<ImageView>(R.id.btnLibraryFilters)
         btnFilters?.setOnClickListener {
-            Toast.makeText(requireContext(), "Filtros seleccionados", Toast.LENGTH_SHORT).show()
+            // Accesibilidad extra: avisar cantidad actual
+            val count = adapter.itemCount
+            it.announceForAccessibility("Mostrando $count obras actualmente")
+            Toast.makeText(requireContext(), "Filtros aplicados. $count obras mostradas.", Toast.LENGTH_SHORT).show()
         }
     }
 

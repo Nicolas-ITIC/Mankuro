@@ -46,6 +46,8 @@ Com s'apliquen els ajustos:
 | **Feedback visual en elements clicables** | Files d'ajustos | Mostren un efecte en prémer-les |
 | **Mode clar i fosc** | `values/` (fosc, per defecte) i `values-notnight/` (clar) | L'usuari pot veure l'app amb la paleta que li resulti més còmoda |
 | **Estils i tema comuns** | `themes.xml`, `styles.xml` | Aspecte coherent a totes les pantalles, que ajuda a trobar els elements |
+| **Filtres de cerca i Spinners** | Pantalla de la Biblioteca | L'alçada mínima `minHeight="48dp"` fa que siguin fàcils de prémer, i tenen el seu `contentDescription` indicant per a què serveixen. |
+| **Avisos per veu (TalkBack)** | A l'aplicar filtres a la Biblioteca | L'ús de `announceForAccessibility` avisa de l'opció triada i de la quantitat d'obres resultants, mantenint informats els usuaris que depenen d'àudio. |
 
 ---
 

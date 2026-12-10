@@ -14,7 +14,7 @@ import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.nicopaul.mankuro.R
 import com.nicopaul.mankuro.utils.AccessibilityHelper
-import com.nicopaul.mankuro.viewmodel.LogInViewModel
+import com.nicopaul.mankuro.MankuroViewModels.LogInViewModel
 
 class logInActivity : AppCompatActivity() {
 
